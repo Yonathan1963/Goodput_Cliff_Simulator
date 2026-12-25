@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodput Cliff Simulator</title>
+<meta name="claude:search" content="Interactive simulator of one LLM serving replica. Move sliders for load, batch limit, queue, prompt and answer length and latency targets, and watch throughput, goodput and cost per good result in a chart and an animated batch and queue. Seven prediction experiments and a replica capacity table, in English and German.">
+<meta name="description" content="Change the load, the batch limit, the prompt length or the latency targets of one LLM serving replica and watch throughput, goodput and cost per good result. Find the cliff.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="grow">
+    <h1 data-t="title"></h1>
+    <p data-t="subtitle"></p>
+  </div>
+  <div class="seg" role="group" aria-label="Language">
+    <button id="lang-en">EN</button><button id="lang-de">DE</button>
+  </div>
+</header>
+
+<nav>
+  <div class="tabs" role="group" aria-label="View">
+    <button id="tab-cliff" data-t="tabCliff"></button><button id="tab-replicas" data-t="tabReplicas"></button>
+  </div>
+  <div class="grow"></div>
+  <button id="pin"></button>
+  <button id="reset" data-t="reset"></button>
+</nav>
+
+<main>
+  <section id="left">
+    <h2 data-t="settings"></h2>
+    <div id="controls"></div>
+    <details id="advanced"><summary data-t="advanced"></summary><div id="controls2"></div></details>
+  </section>
+
+  <section id="center">
+    <div id="view-cliff">
+      <h2 data-t="experiments"></h2>
+      <div id="exps" class="chips"></div>
+      <div id="question" class="question" hidden aria-live="polite"></div>
+      <div class="box">
+        <div class="boxhead"><h3 data-t="chartTitle"></h3><div id="legend" class="legend"></div></div>
+        <div id="chart" class="chart"></div>
+        <p class="hint" data-t="chartHint"></p>
+        <details><summary data-t="asTable"></summary><div id="sweeptable" class="scroll"></div></details>
+      </div>
+      <div class="box">
+        <div class="boxhead"><h3 data-t="insideTitle"></h3>
+          <div class="play"><button id="play" class="primary"></button>
+          <input id="seek" type="range" min="0" value="0"><b id="clock"></b></div></div>
+        <canvas id="inside" role="img"></canvas>
+        <div id="tally"></div>
+        <div id="strip" class="chart"></div>
+      </div>
+    </div>
+    <div id="view-replicas" hidden>
+      <div class="box">
+        <h3 data-t="repTitle"></h3>
+        <p data-t="repIntro"></p>
+        <div id="repcontrols" class="repcontrols"></div>
+        <div id="reptable" class="scroll"></div>
+        <p id="represult" class="result" aria-live="polite"></p>
+        <p class="hint" data-t="repHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="right">
+    <div id="tiles" class="tiles"></div>
+    <div id="diagnosis" class="diagnosis" aria-live="polite"></div>
+    <div id="compare" class="box"></div>
+  </section>
+</main>
+<footer><p data-t="foot"></p><p><span data-t="others"></span> <a href="https://jains99.github.io/llm-capacity-lab/">Capacity Lab</a>, <a href="https://liyingliu.github.io/llm-serving-playground/">LLM Serving Playground</a>.</p></footer>
+<script src="js/engine.js"></script>
+<script src="js/text.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
